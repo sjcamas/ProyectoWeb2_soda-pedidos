@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Soda - Menu de productos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Soda</h2>
+            <p>Sistema de pedidos</p>
+        </div>
+
+        <nav class="navigation">
+            <h3>Opciones</h3>
+            <ul>
+                <li><a th:href="@{/pedidos}">Pedidos</a></li>
+                <li><strong>Menu de productos</strong></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline">
+                        <button type="submit" class="link-button">Cerrar sesion</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-badge">
+            <strong th:text="${usuario.nombreCompleto}">Nombre completo</strong>
+            <span th:text="${usuario.rol}">Perfil</span>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="content-header">
+            <h1>Menu de productos</h1>
+            <!-- Solo el administrador puede agregar productos -->
+            <a class="button" th:if="${usuario.rol.name() == 'ADMIN'}"
+               th:href="@{/menu/nuevo}">Agregar producto</a>
+        </div>
+
+        <p class="alert success" th:if="${exito}" th:text="${exito}"></p>
+        <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+        <p class="empty" th:if="${#lists.isEmpty(productos)}">Todavia no hay productos en el menu.</p>
+
+        <table class="table" th:unless="${#lists.isEmpty(productos)}">
+            <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Descripcion</th>
+                <th class="right">Precio</th>
+                <th>Estado</th>
+                <th th:if="${usuario.rol.name() == 'ADMIN'}">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="producto : ${productos}">
+                <td th:text="${producto.nombreProducto}">Producto</td>
+                <td th:text="${producto.descripcion}">Descripcion</td>
+                <td class="right"
+                    th:text="'C ' + ${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}">C 0.00</td>
+                <td>
+                    <span class="tag available" th:if="${producto.disponible}">Disponible</span>
+                    <span class="tag unavailable" th:unless="${producto.disponible}">No disponible</span>
+                </td>
+                <td th:if="${usuario.rol.name() == 'ADMIN'}" class="actions">
+                    <a class="button small" th:href="@{/menu/editar/{id}(id=${producto.id})}">Editar</a>
+
+                    <form th:action="@{/menu/disponibilidad/{id}(id=${producto.id})}" method="post">
+                        <button type="submit" class="button small secondary"
+                                th:text="${producto.disponible} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                    </form>
+
+                    <form th:action="@{/menu/eliminar/{id}(id=${producto.id})}" method="post">
+                        <button type="submit" class="button small danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </main>
+
+</div>
+</body>
+</html>

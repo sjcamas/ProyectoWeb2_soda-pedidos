@@ -1,0 +1,256 @@
+/* Hoja de estilos del sistema de pedidos */
+
+:root {
+    --background: #f3f4f6;
+    --ink: #1f2933;
+    --muted: #6b7280;
+    --border: #d8dce3;
+    --primary: #1f6f54;
+    --primary-dark: #16533f;
+    --danger: #b42318;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--background);
+    color: var(--ink);
+    font-size: 15px;
+}
+
+/* ---------- Pagina de ingreso ---------- */
+body.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.login-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-card h1 { margin: 0 0 4px; font-size: 24px; }
+
+.login-card button {
+    align-self: center;
+    margin-top: 7px;
+}
+
+/* ---------- Estructura de dos columnas ---------- */
+.container { display: flex; min-height: 100vh; align-items: stretch; }
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: var(--primary);
+    color: var(--white);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .logo h2 { margin: 0; font-size: 22px; }
+.sidebar .logo p { margin: 2px 0 24px; font-size: 13px; opacity: 0.8; }
+
+.navigation h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+    margin: 0 0 8px;
+}
+
+.navigation ul { list-style: none; margin: 0; padding: 0; }
+.navigation li { margin-bottom: 10px; }
+.navigation a { color: var(--white); text-decoration: none; opacity: 0.9; }
+.navigation a:hover { opacity: 1; text-decoration: underline; }
+
+.link-button {
+    background: none;
+    border: none;
+    color: var(--white);
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    opacity: 0.9;
+}
+
+.user-badge {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.user-badge span { opacity: 0.8; }
+
+.content { flex: 1; padding: 28px 32px; max-width: 1000px; }
+
+.content-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+h1 { font-size: 22px; margin: 0 0 8px; }
+.subtitle { color: var(--muted); margin: 0 0 16px; }
+.footnote { margin-top: 16px; font-size: 14px; }
+
+.empty {
+    color: var(--muted);
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+}
+
+/* ---------- Formularios ---------- */
+label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: 14px; }
+label.checkbox { font-weight: 400; display: flex; align-items: center; gap: 8px; }
+
+input[type="text"], input[type="password"], input[type="number"], select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    background: var(--white);
+    width: 100%;
+}
+
+.card-form {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    max-width: 520px;
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.inline-form label { margin: 0; }
+.inline-form input[type="text"] { width: 240px; }
+.inline-form select { width: 280px; }
+.inline-form input.quantity { width: 80px; text-align: right; }
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+/* ---------- Botones ---------- */
+.button, button[type="submit"] {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.button:hover, button[type="submit"]:hover { background: var(--primary-dark); }
+.sidebar .link-button:hover { background: none; }
+
+.button.secondary { background: var(--muted); }
+.button.secondary:hover { background: #4b5563; }
+.button.danger { background: var(--danger); }
+.button.danger:hover { background: #8f1a12; }
+.button.small { padding: 5px 10px; font-size: 13px; }
+
+/* ---------- Tablas ---------- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.table th, .table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.table thead th { background: #eef1f4; font-size: 13px; text-transform: uppercase; }
+.table tbody tr:last-child td { border-bottom: none; }
+.table .right { text-align: right; }
+.table .actions { display: flex; gap: 6px; align-items: center; }
+
+/* ---------- Etiquetas de estado ---------- */
+.tag {
+    display: inline-block;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.tag.estado-NUEVO { background: #dbeafe; color: #1e40af; }
+.tag.estado-EN_PREPARACION { background: #fef3c7; color: #92400e; }
+.tag.estado-ENTREGADO { background: #d1fae5; color: #065f46; }
+.tag.available { background: #d1fae5; color: #065f46; }
+.tag.unavailable { background: #e5e7eb; color: #4b5563; }
+
+/* ---------- Mensajes ---------- */
+.alert { border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.alert.success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.alert.error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+.validationError { color: var(--danger); font-size: 13px; display: block; margin-top: 4px; }
+
+/* ---------- Lista de datos ---------- */
+.data-list {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 6px 12px;
+    margin: 16px 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.data-list dt { font-weight: 600; color: var(--muted); }
+.data-list dd { margin: 0; }

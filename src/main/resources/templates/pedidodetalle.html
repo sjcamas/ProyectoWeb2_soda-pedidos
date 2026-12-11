@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Soda - Detalle del pedido</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Soda</h2>
+            <p>Sistema de pedidos</p>
+        </div>
+
+        <nav class="navigation">
+            <h3>Opciones</h3>
+            <ul>
+                <li><a th:href="@{/pedidos}">Pedidos</a></li>
+                <li><a th:href="@{/menu}">Menu de productos</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline">
+                        <button type="submit" class="link-button">Cerrar sesion</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-badge">
+            <strong th:text="${usuario.nombreCompleto}">Nombre completo</strong>
+            <span th:text="${usuario.rol}">Perfil</span>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="content-header">
+            <h1>Pedido numero <span th:text="${pedido.id}">1</span></h1>
+            <span class="tag" th:classappend="${'estado-' + pedido.estado.name()}"
+                  th:text="${pedido.estado.etiqueta}">Nuevo</span>
+        </div>
+
+        <p class="alert success" th:if="${exito}" th:text="${exito}"></p>
+        <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+        <dl class="data-list">
+            <dt>Cliente</dt>
+            <dd th:text="${pedido.nombreCliente}">Cliente</dd>
+            <dt>Fecha</dt>
+            <dd th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</dd>
+        </dl>
+
+        <!-- Agregar productos: solo mientras el pedido esta en estado Nuevo -->
+        <form class="inline-form" th:if="${pedido.estado.name() == 'NUEVO'}"
+              th:action="@{/pedidos/{id}/lineas(id=${pedido.id})}" th:object="${nuevaLinea}" method="post">
+            <label for="productoId">Agregar producto:</label>
+            <select id="productoId" th:field="*{productoId}">
+                <option value="">Seleccione...</option>
+                <option th:each="producto : ${productos}"
+                        th:value="${producto.id}"
+                        th:text="${producto.nombreProducto} + ' (C ' + ${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')} + ')'">Producto</option>
+            </select>
+            <input type="number" min="1" class="quantity" th:field="*{cantidad}">
+            <button type="submit" class="button">Agregar</button>
+        </form>
+
+        <p class="empty" th:if="${#lists.isEmpty(pedido.detalles)}">
+            El pedido todavia no tiene productos.
+        </p>
+
+        <table class="table" th:unless="${#lists.isEmpty(pedido.detalles)}">
+            <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="right">Cantidad</th>
+                <th class="right">Precio unitario</th>
+                <th class="right">Subtotal</th>
+                <th th:if="${pedido.estado.name() == 'NUEVO'}"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="detalle, iter : ${pedido.detalles}">
+                <td th:text="${detalle.nombreProducto}">Producto</td>
+                <td class="right" th:text="${detalle.cantidad}">1</td>
+                <td class="right"
+                    th:text="'C ' + ${#numbers.formatDecimal(detalle.precioUnitario, 1, 'COMMA', 2, 'POINT')}">C 0.00</td>
+                <td class="right"
+                    th:text="'C ' + ${#numbers.formatDecimal(detalle.subtotal, 1, 'COMMA', 2, 'POINT')}">C 0.00</td>
+                <td th:if="${pedido.estado.name() == 'NUEVO'}">
+                    <form th:action="@{/pedidos/{id}/lineas/{pos}/quitar(id=${pedido.id},pos=${iter.index})}"
+                          method="post">
+                        <button type="submit" class="button small danger">Quitar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <th colspan="3" class="right">Total</th>
+                <th class="right"
+                    th:text="'C ' + ${#numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}">C 0.00</th>
+                <th th:if="${pedido.estado.name() == 'NUEVO'}"></th>
+            </tr>
+            </tfoot>
+        </table>
+
+        <div class="form-actions">
+            <!-- El boton aparece mientras el pedido no haya sido entregado -->
+            <form th:unless="${pedido.estado.esFinal()}"
+                  th:action="@{/pedidos/{id}/avanzar(id=${pedido.id})}" method="post">
+                <button type="submit" class="button"
+                        th:text="'Marcar como ' + ${pedido.estado.siguiente().etiqueta}">Avanzar</button>
+            </form>
+            <p class="subtitle" th:if="${pedido.estado.esFinal()}">
+                Este pedido ya fue entregado y no admite mas cambios.
+            </p>
+            <a class="button secondary" th:href="@{/pedidos}">Volver al listado</a>
+        </div>
+    </main>
+
+</div>
+</body>
+</html>

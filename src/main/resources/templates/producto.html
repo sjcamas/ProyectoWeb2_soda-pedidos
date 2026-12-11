@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Soda - Producto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Soda</h2>
+            <p>Sistema de pedidos</p>
+        </div>
+
+        <nav class="navigation">
+            <h3>Opciones</h3>
+            <ul>
+                <li><a th:href="@{/pedidos}">Pedidos</a></li>
+                <li><a th:href="@{/menu}">Menu de productos</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline">
+                        <button type="submit" class="link-button">Cerrar sesion</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-badge">
+            <strong th:text="${usuario.nombreCompleto}">Nombre completo</strong>
+            <span th:text="${usuario.rol}">Perfil</span>
+        </div>
+    </aside>
+
+    <main class="content">
+        <h1 th:text="${titulo}">Nuevo producto</h1>
+
+        <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+        <form class="card-form" th:action="@{/menu/guardar}" th:object="${producto}" method="post">
+            <!-- En la edicion se conserva el identificador -->
+            <input type="hidden" th:field="*{id}">
+
+            <label for="nombreProducto">Nombre</label>
+            <input type="text" id="nombreProducto" th:field="*{nombreProducto}">
+            <span class="validationError" th:if="${#fields.hasErrors('nombreProducto')}"
+                  th:errors="*{nombreProducto}">Error</span>
+
+            <label for="descripcion">Descripcion</label>
+            <input type="text" id="descripcion" th:field="*{descripcion}">
+            <span class="validationError" th:if="${#fields.hasErrors('descripcion')}"
+                  th:errors="*{descripcion}">Error</span>
+
+            <label for="precio">Precio en colones</label>
+            <input type="number" step="0.01" min="0" id="precio" th:field="*{precio}">
+            <span class="validationError" th:if="${#fields.hasErrors('precio')}"
+                  th:errors="*{precio}">Error</span>
+
+            <label class="checkbox">
+                <input type="checkbox" th:field="*{disponible}">
+                Disponible en el menu
+            </label>
+
+            <div class="form-actions">
+                <button type="submit" class="button">Guardar</button>
+                <a class="button secondary" th:href="@{/menu}">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+</div>
+</body>
+</html>

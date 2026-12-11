@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Soda - Registro de usuario</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body class="login-page">
+
+<main class="login-card">
+    <h1>Registro de usuario</h1>
+    <p class="subtitle">Los usuarios registrados ingresan con el perfil de Cajero.</p>
+
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/registro}" th:object="${nuevoUsuario}" method="post">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" th:field="*{username}">
+        <span class="validationError" th:if="${#fields.hasErrors('username')}"
+              th:errors="*{username}">Error</span>
+
+        <label for="nombreCompleto">Nombre completo</label>
+        <input type="text" id="nombreCompleto" th:field="*{nombreCompleto}">
+        <span class="validationError" th:if="${#fields.hasErrors('nombreCompleto')}"
+              th:errors="*{nombreCompleto}">Error</span>
+
+        <label for="password">Contrasena</label>
+        <input type="password" id="password" th:field="*{password}">
+        <span class="validationError" th:if="${#fields.hasErrors('password')}"
+              th:errors="*{password}">Error</span>
+
+        <label for="confirmacion">Confirmar contrasena</label>
+        <input type="password" id="confirmacion" name="confirmacion">
+
+        <button type="submit">Crear usuario</button>
+    </form>
+
+    <p class="footnote"><a th:href="@{/}">Volver al ingreso</a></p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Soda - Pedidos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Soda</h2>
+            <p>Sistema de pedidos</p>
+        </div>
+
+        <nav class="navigation">
+            <h3>Opciones</h3>
+            <ul>
+                <li><strong>Pedidos</strong></li>
+                <li><a th:href="@{/menu}">Menu de productos</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline">
+                        <button type="submit" class="link-button">Cerrar sesion</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="user-badge">
+            <strong th:text="${usuario.nombreCompleto}">Nombre completo</strong>
+            <span th:text="${usuario.rol}">Perfil</span>
+        </div>
+    </aside>
+
+    <main class="content">
+        <h1>Pedidos</h1>
+        <!-- El administrador ve los pedidos de todo el negocio; el cajero solo los suyos -->
+        <p class="subtitle" th:if="${usuario.rol.name() == 'ADMIN'}">Pedidos registrados por todo el personal.</p>
+        <p class="subtitle" th:unless="${usuario.rol.name() == 'ADMIN'}">Pedidos registrados por usted.</p>
+
+        <p class="alert success" th:if="${exito}" th:text="${exito}"></p>
+        <p class="alert error" th:if="${error}" th:text="${error}"></p>
+
+        <!-- Abrir un pedido nuevo -->
+        <form class="inline-form" th:action="@{/pedidos}" th:object="${nuevoPedido}" method="post">
+            <label for="nombreCliente">Nuevo pedido a nombre de:</label>
+            <input type="text" id="nombreCliente" th:field="*{nombreCliente}" placeholder="Nombre del cliente">
+            <button type="submit" class="button">Abrir pedido</button>
+            <span class="validationError" th:if="${#fields.hasErrors('nombreCliente')}"
+                  th:errors="*{nombreCliente}">Error</span>
+        </form>
+
+        <!-- Filtro por estado -->
+        <form class="inline-form" th:action="@{/pedidos}" method="get">
+            <label for="estado">Filtrar por estado:</label>
+            <select id="estado" name="estado">
+                <option value="">Todos</option>
+                <option th:each="e : ${estados}"
+                        th:value="${e.name()}"
+                        th:text="${e.etiqueta}"
+                        th:selected="${estadoSeleccionado != null and estadoSeleccionado.name() == e.name()}">Estado</option>
+            </select>
+            <button type="submit" class="button secondary">Aplicar</button>
+        </form>
+
+        <p class="empty" th:if="${#lists.isEmpty(pedidos)}">No hay pedidos que mostrar.</p>
+
+        <table class="table" th:unless="${#lists.isEmpty(pedidos)}">
+            <thead>
+            <tr>
+                <th>Numero</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th class="right">Lineas</th>
+                <th class="right">Total</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pedido : ${pedidos}">
+                <td th:text="${pedido.id}">1</td>
+                <td th:text="${pedido.nombreCliente}">Cliente</td>
+                <td th:text="${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                <td class="right" th:text="${pedido.detalles.size()}">0</td>
+                <td class="right"
+                    th:text="'C ' + ${#numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}">C 0.00</td>
+                <td>
+                    <span class="tag" th:classappend="${'estado-' + pedido.estado.name()}"
+                          th:text="${pedido.estado.etiqueta}">Nuevo</span>
+                </td>
+                <td><a class="button small" th:href="@{/pedidos/{id}(id=${pedido.id})}">Ver</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </main>
+
+</div>
+</body>
+</html>
